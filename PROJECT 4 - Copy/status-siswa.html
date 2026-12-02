@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Pengajuan Siswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+    <h1>Status Pengajuan</h1>
+    <p>Informasi terbaru mengenai pengajuan kamu.</p>
+
+    <h3>Status:</h3>
+    <p id="status">Memuat status...</p>
+
+    <h3>Pesan dari Petugas:</h3>
+    <p id="pesan">Memuat pesan...</p>
+
+    <p><a href="/form-siswa">Kembali ke Formulir</a></p>
+    <p><a href="/logout">Logout</a></p>
+</div>
+
+<script>
+    async function tampilkanStatus() {
+        const status = document.getElementById('status');
+        const pesan = document.getElementById('pesan');
+
+        try {
+            const response = await fetch('/api/status-siswa');
+
+            if (!response.ok) {
+                throw new Error('Gagal mengambil data');
+            }
+
+            const data = await response.json();
+
+            status.textContent = data.status || 'Belum ada status';
+            pesan.textContent = data.pesan_siswa || 'Belum ada pesan dari petugas';
+
+        } catch (error) {
+            status.textContent = 'Gagal memuat status.';
+            pesan.textContent = 'Silakan coba kembali.';
+        }
+    }
+
+    tampilkanStatus();
+</script>
+
+</body>
+</html>

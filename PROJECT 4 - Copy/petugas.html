@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Petugas</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        .siswa-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: white;
+        }
+
+        .siswa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .siswa-header h3 {
+            margin: 0;
+        }
+
+        .detail {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .detail[hidden] {
+            display: none;
+        }
+
+        .tombol-detail {
+            margin-top: 10px;
+        }
+
+        .foto-pengajuan {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Dashboard Petugas</h1>
+    <p>Daftar Pengajuan Siswa</p>
+
+    <p><a href="/audit">Lihat Riwayat Aktivitas</a></p>
+    <p><a href="/logout">Logout</a></p>
+
+    <div class="card">
+        <h2>Statistik Pengajuan</h2>
+        <div id="statistik">Memuat statistik...</div>
+
+        <a href="/ekspor-excel" class="tombol">
+            Download Excel
+        </a>
+    </div>
+
+    <h2>Daftar Siswa</h2>
+    <div id="daftarPengajuan"></div>
+
+</div>
+
+<script>
+    const daftar = document.getElementById('daftarPengajuan');
+    const statistik = document.getElementById('statistik');
+
+    async function tampilkanStatistik() {
+        try {
+            const response = await fetch('/api/statistik');
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error('Gagal mengambil statistik');
+            }
+
+            statistik.replaceChildren();
+
+            if (data.length === 0) {
+                statistik.textContent = 'Belum ada pengajuan.';
+                return;
+            }
+
+            data.forEach(item => {
+                const baris = document.createElement('p');
+
+                baris.textContent =
+                    item.status.replaceAll('_', ' ') +
+                    ': ' + item.jumlah + ' siswa';
+
+                statistik.appendChild(baris);
+            });
+
+        } catch (error) {
+            statistik.textContent = 'Gagal memuat statistik.';
+        }
+    }
+
+    async function tampilkanPengajuan() {
+        daftar.textContent = 'Memuat data...';
+
+        try {
+            const response = await fetch('/api/pengajuan');
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error('Gagal mengambil data');
+            }
+
+            daftar.replaceChildren();
+
+            if (data.length === 0) {
+                daftar.textContent = 'Belum ada pengajuan siswa.';
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'siswa-card';
+
+                // Bagian nama dan status
+                const header = document.createElement('div');
+                header.className = 'siswa-header';
+
+                const identitas = document.createElement('div');
+
+                const nama = document.createElement('h3');
+                nama.textContent = item.nama;
+
+                const kelas = document.createElement('p');
+                kelas.textContent = 'Kelas: ' + (item.kelas || '-');
+
+                const statusAwal = document.createElement('p');
+                statusAwal.textContent =
+                    'Status: ' + (item.status || 'belum_ditinjau')
+                        .replaceAll('_', ' ');
+
+                identitas.append(nama, kelas, statusAwal);
+
+                const tombolDetail = document.createElement('button');
+                tombolDetail.textContent = 'Lihat Detail';
+
+                header.append(identitas, tombolDetail);
+
+                // Bagian detail
+                const detail = document.createElement('div');
+                detail.className = 'detail';
+                detail.hidden = true;
+
+                function tambahDetail(judul, isi) {
+                    const paragraf = document.createElement('p');
+                    paragraf.textContent = judul + ': ' + (isi || '-');
+                    detail.appendChild(paragraf);
+                }
+
+                tambahDetail('Alamat', item.alamat);
+                tambahDetail('Status tinggal', item.status_tinggal);
+                tambahDetail('Kondisi hunian', item.kondisi_hunian);
+                tambahDetail('Kondisi keluarga', item.kondisi_keluarga);
+                tambahDetail('Kendala', item.kendala);
+
+                // Menampilkan foto pendukung
+                const judulFoto = document.createElement('h3');
+                judulFoto.textContent = 'Foto Pendukung';
+                detail.appendChild(judulFoto);
+
+                if (item.foto) {
+                    const foto = document.createElement('img');
+                    foto.src = '/foto/' + encodeURIComponent(item.foto);
+                    foto.alt = 'Foto pendukung pengajuan siswa';
+                    foto.className = 'foto-pengajuan';
+                    detail.appendChild(foto);
+                } else {
+                    const keteranganFoto = document.createElement('p');
+                    keteranganFoto.textContent = 'Tidak ada foto yang diunggah.';
+                    detail.appendChild(keteranganFoto);
+                }
+
+                const garis = document.createElement('hr');
+                detail.appendChild(garis);
+
+                // Form tindak lanjut petugas
+                const judulTindak = document.createElement('h3');
+                judulTindak.textContent = 'Tindak Lanjut Pengajuan';
+
+                const statusLabel = document.createElement('label');
+                statusLabel.textContent = 'Status pengajuan';
+
+                const status = document.createElement('select');
+
+                const pilihan = [
+                    ['belum_ditinjau', 'Belum Ditinjau'],
+                    ['perlu_komunikasi', 'Perlu Komunikasi'],
+                    ['dirujuk_bk', 'Dirujuk BK'],
+                    ['dalam_pendampingan', 'Dalam Pendampingan'],
+                    ['selesai', 'Selesai']
+                ];
+
+                pilihan.forEach(p => {
+                    const option = document.createElement('option');
+                    option.value = p[0];
+                    option.textContent = p[1];
+                    status.appendChild(option);
+                });
+
+                status.value = item.status;
+
+                const pesanLabel = document.createElement('label');
+                pesanLabel.textContent = 'Pesan untuk siswa';
+
+                const pesan = document.createElement('textarea');
+                pesan.rows = 3;
+                pesan.value = item.pesan_siswa || '';
+
+                const catatanLabel = document.createElement('label');
+                catatanLabel.textContent = 'Catatan internal (khusus petugas)';
+
+                const catatan = document.createElement('textarea');
+                catatan.rows = 3;
+                catatan.value = item.catatan_internal || '';
+
+                const tombolSimpan = document.createElement('button');
+                tombolSimpan.textContent = 'Simpan Perubahan';
+
+                tombolSimpan.addEventListener('click', async () => {
+                    try {
+                        const hasil = await fetch('/api/pengajuan/' + item.id, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                status: status.value,
+                                pesan_siswa: pesan.value,
+                                catatan_internal: catatan.value
+                            })
+                        });
+
+                        const jawaban = await hasil.json();
+                        alert(jawaban.pesan);
+
+                        if (hasil.ok) {
+                            tampilkanPengajuan();
+                            tampilkanStatistik();
+                        }
+
+                    } catch (error) {
+                        alert('Gagal menghubungi server.');
+                    }
+                });
+
+                detail.append(
+                    judulTindak,
+                    statusLabel,
+                    status,
+                    pesanLabel,
+                    pesan,
+                    catatanLabel,
+                    catatan,
+                    tombolSimpan
+                );
+
+                tombolDetail.addEventListener('click', () => {
+                    detail.hidden = !detail.hidden;
+                    tombolDetail.textContent =
+                        detail.hidden ? 'Lihat Detail' : 'Tutup Detail';
+                });
+
+                card.append(header, detail);
+                daftar.appendChild(card);
+            });
+
+        } catch (error) {
+            daftar.textContent = 'Gagal memuat data pengajuan.';
+        }
+    }
+
+    tampilkanStatistik();
+    tampilkanPengajuan();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Akun</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h2>Registrasi Akun Siswa</h2>
+
+    <form action="/register" method="POST">
+        <input type="text" name="nama" placeholder="Nama lengkap" required>
+
+        <input type="text" name="username" placeholder="Username" required>
+
+        <input type="text" name="kelas" placeholder="Kelas" required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <input type="password" name="konfirmasi_password" placeholder="Konfirmasi password" required>
+
+        <button type="submit">Daftar</button>
+    </form>
+
+    <p>Sudah punya akun? <a href="/">Login</a></p>
+</body>
+</html>

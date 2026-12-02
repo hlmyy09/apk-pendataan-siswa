@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendataan Siswa</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Form Pendataan Siswa</h1>
+    <p>Silakan isi kondisi dan dukungan siswa dengan benar.</p>
+
+    <p><a href="/status-siswa">Lihat Status Pengajuan</a></p>
+    <p><a href="/logout">Logout</a></p>
+
+    <form action="/pengajuan" method="POST" enctype="multipart/form-data">
+
+        <label>Alamat</label>
+        <textarea name="alamat" rows="3" required></textarea>
+
+        <label>Status Tempat Tinggal</label>
+        <select name="status_tinggal" required>
+            <option value="">Pilih</option>
+            <option value="bersama_orang_tua">Bersama Orang Tua</option>
+            <option value="wali_keluarga">Wali Keluarga</option>
+            <option value="kos">Kos</option>
+            <option value="lainnya">Lainnya</option>
+            <option value="tidak_ingin_menjawab">Tidak Ingin Menjawab</option>
+        </select>
+
+        <label>Kondisi Hunian</label>
+        <select name="kondisi_hunian" required>
+            <option value="">Pilih</option>
+            <option value="layak">Layak</option>
+            <option value="cukup">Cukup</option>
+            <option value="perlu_perbaikan">Perlu Perbaikan</option>
+            <option value="tidak_ingin_menjawab">Tidak Ingin Menjawab</option>
+        </select>
+
+        <label>Kondisi Keluarga</label>
+        <select name="kondisi_keluarga" required>
+            <option value="">Pilih</option>
+            <option value="tinggal_dengan_orang_tua">Tinggal dengan Orang Tua</option>
+            <option value="salah_satu_orang_tua">Salah Satu Orang Tua</option>
+            <option value="wali_keluarga">Wali Keluarga</option>
+            <option value="lainnya">Lainnya</option>
+            <option value="tidak_ingin_menjawab">Tidak Ingin Menjawab</option>
+        </select>
+
+        <label>Kendala yang Dihadapi (Opsional)</label>
+        <textarea name="kendala" rows="4"></textarea>
+
+        <label>Foto Pendukung (Opsional)</label>
+        <input
+            type="file"
+            name="foto"
+            accept="image/jpeg,image/png,image/webp"
+        >
+        <small>Format JPG, PNG, atau WEBP. Maksimal 5 MB.</small>
+
+        <button type="submit">Kirim / Simpan Pengajuan</button>
+
+    </form>
+
+</div>
+
+<script>
+    async function isiDataSebelumnya() {
+        try {
+            const response = await fetch('/api/pengajuan-saya');
+
+            if (!response.ok) {
+                return;
+            }
+
+            const data = await response.json();
+
+            if (!data) {
+                return;
+            }
+
+            const form = document.querySelector('form');
+
+            form.elements['alamat'].value = data.alamat || '';
+            form.elements['status_tinggal'].value = data.status_tinggal || '';
+            form.elements['kondisi_hunian'].value = data.kondisi_hunian || '';
+            form.elements['kondisi_keluarga'].value = data.kondisi_keluarga || '';
+            form.elements['kendala'].value = data.kendala || '';
+
+        } catch (error) {
+            console.log('Data sebelumnya belum dapat dimuat.');
+        }
+    }
+
+    isiDataSebelumnya();
+</script>
+
+</body>
+</html>

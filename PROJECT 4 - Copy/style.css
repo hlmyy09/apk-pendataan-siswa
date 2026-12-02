@@ -1,0 +1,306 @@
+
+/* ==============================
+   DASAR TAMPILAN
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+h1, h2, h3 {
+    color: #172554;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   LOGIN DAN REGISTRASI
+================================= */
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+.login-container h1,
+.login-container h2 {
+    text-align: center;
+}
+
+.login-container p {
+    text-align: center;
+}
+
+body > h2 {
+    width: 100%;
+    max-width: 430px;
+    margin: 60px auto 15px;
+    text-align: center;
+}
+
+body > form {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+body > form + p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* ==============================
+   FORM DAN INPUT
+================================= */
+
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* ==============================
+   TOMBOL
+================================= */
+
+button,
+.tombol {
+    display: inline-block;
+    padding: 12px 18px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #1e40af;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover,
+.tombol:hover {
+    background: #1d4ed8;
+    text-decoration: none;
+}
+
+.login-container button,
+body > form button {
+    width: 100%;
+}
+
+/* ==============================
+   CONTAINER DAN KARTU
+================================= */
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.container > h1,
+.container > p {
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+.card p {
+    text-align: left;
+}
+
+/* ==============================
+   FORM SISWA
+================================= */
+
+.container form {
+    margin-top: 20px;
+}
+
+.container form button {
+    width: 100%;
+}
+
+/* ==============================
+   STATUS SISWA
+================================= */
+
+.login-container #status,
+.login-container #pesan {
+    padding: 15px;
+    margin-top: 8px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    text-align: left;
+    color: #1e3a8a;
+}
+
+.login-container h3 {
+    margin-top: 25px;
+}
+
+/* ==============================
+   DASHBOARD DAN RIWAYAT
+================================= */
+
+#statistik {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#statistik p {
+    flex: 1 1 180px;
+    padding: 15px;
+    margin: 0;
+    background: #eff6ff;
+    border-radius: 8px;
+    color: #1e40af;
+    font-weight: bold;
+}
+
+#daftarPengajuan .card h3 {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#daftar {
+    margin-top: 20px;
+}
+
+#daftar p {
+    padding: 13px;
+    margin: 10px 0;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #2563eb;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   TAMPILAN HP
+================================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px 14px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .login-container {
+        margin: 30px auto;
+        padding: 25px;
+    }
+
+    body > h2 {
+        margin-top: 30px;
+    }
+
+    body > form {
+        padding: 25px;
+    }
+
+    .container {
+        margin: 10px auto;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    button,
+    .tombol {
+        width: 100%;
+        text-align: center;
+    }
+}

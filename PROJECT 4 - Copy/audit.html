@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Aktivitas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Riwayat Aktivitas</h1>
+    <p>Catatan aktivitas pengguna dalam aplikasi.</p>
+
+    <div class="card">
+        <a href="/petugas">Kembali ke Dashboard</a>
+        <div id="daftar">Memuat riwayat...</div>
+    </div>
+
+    <p><a href="/logout">Logout</a></p>
+</div>
+
+<script>
+    async function tampilkanAudit() {
+        const daftar = document.getElementById('daftar');
+
+        try {
+            const response = await fetch('/api/audit');
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error('Gagal mengambil riwayat.');
+            }
+
+            daftar.replaceChildren();
+
+            if (data.length === 0) {
+                daftar.textContent = 'Belum ada riwayat aktivitas.';
+                return;
+            }
+
+            data.forEach(item => {
+                const baris = document.createElement('p');
+
+                baris.textContent =
+                    item.username + ' - ' +
+                    item.aksi + ' - ' +
+                    item.waktu +
+                    ' - Pengajuan: ' +
+                    (item.pengajuan_id || '-');
+
+                daftar.appendChild(baris);
+            });
+
+        } catch (error) {
+            daftar.textContent = 'Gagal memuat riwayat.';
+        }
+    }
+
+    tampilkanAudit();
+</script>
+
+</body>
+</html>
